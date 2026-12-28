@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    font-feature-settings: "kern", "liga";
+  }
+  h1, h2, h3 { @apply font-serif font-light; }
+  ::selection { @apply bg-accent text-canvas; }
+  a { color: inherit; text-decoration: none; }
+  img { user-select: none; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #F7F4EF; }
+  ::-webkit-scrollbar-thumb { background: #77736D; }
+}
+
+@layer components {
+  .overline { @apply text-[0.7rem] uppercase tracking-wide font-medium; }
+  .btn-primary {
+    @apply bg-ink text-canvas px-8 py-4 text-[0.7rem] uppercase tracking-wide
+           transition-colors duration-300 hover:bg-accent;
+  }
+  .btn-outline {
+    @apply border border-ink px-8 py-4 text-[0.7rem] uppercase tracking-wide
+           transition-colors duration-300 hover:bg-ink hover:text-canvas;
+  }
+  .input-luxe {
+    @apply w-full border-b border-ink/20 bg-transparent py-3 text-sm
+           placeholder:text-muted focus:border-ink focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
